@@ -147,6 +147,7 @@
           nix-snapd.nixosModules.default
           inputs.nixified-ai.nixosModules.comfyui
           hermes-agent.nixosModules.default
+          jonabron.nixosModules.urbit
           # xai-grok.nixosModules.default
           # Nixpkgs Config
           {

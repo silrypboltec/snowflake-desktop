@@ -18,5 +18,6 @@
     ./mouse.nix
     ./ssh.nix
     ./antivirus.nix
+    ./urbit.nix
   ];
 }
