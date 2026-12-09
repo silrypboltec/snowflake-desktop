@@ -22,6 +22,9 @@
     nixvim = {
       url = "github:nix-community/nixvim/nixos-26.05";
     };
+    ethereum = {
+      url = "github:nix-community/ethereum.nix";
+    };
     # noctalia = {
     #   url = "github:librepup/noctalia-shell";
     #   inputs.nixpkgs.follows = "nixpkgs-unstable";

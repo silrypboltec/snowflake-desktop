@@ -628,6 +628,13 @@ let
     dockapps.wmCalClock
     unstable.plan9port-wayland
   ];
+  bundleCrypto = with pkgs; [
+    monero-gui
+    monero-cli
+    p2pool
+    xmrig
+    foundry
+  ];
 in
 {
   environment.etc."pythonPathDefinition".source = pythonPathFile;

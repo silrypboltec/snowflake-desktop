@@ -98,6 +98,7 @@
         fpak-run = "flatpak run --share=network --socket=fallback-x11 --socket=x11 --nosocket=wayland $@";
         fpak-install = "flatpak install --user $@";
         forcekill = "kill -9 $@";
+        forcekillname = "pkill -KILL -x $@";
         size = "du -sh $@";
         analogcity = "ssh lowlife@45.79.250.220 $@";
         shreddy = "shred -z -u -v --iterations=1 $@";
