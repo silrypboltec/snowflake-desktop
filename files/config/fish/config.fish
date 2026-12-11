@@ -95,7 +95,7 @@ alias gamingmode 'gamemoderun mangohud'
 alias gamingmodeDevour 'devour gamemoderun mangohud'
 alias animescript '$HOME/.scripts/animescript.sh'
 alias bible kjv
-alias img '$HOME/.scripts/imgshow.sh'
+alias img 'chafa'
 alias kitten-img 'kitten icat --use-window-size 380,380,380,380'
 alias explorer yazi
 alias poke 'pokeget --hide-name'

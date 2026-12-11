@@ -1,0 +1,18 @@
+
+layout {
+    pane split_direction="vertical" {
+        pane size="65%" {
+            name "Claude Main"
+        }
+
+        pane split_direction="horizontal" {
+            pane {
+                name "Claude Secondary"
+            }
+
+            pane {
+                name "Terminal"
+            }
+        }
+    }
+}
