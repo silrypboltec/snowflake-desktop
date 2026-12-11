@@ -296,6 +296,19 @@ function bat
     command bat --style full --theme=TwoDark --pager=less --paging=auto --wrap=auto $argv
 end
 
+function aud
+    set -l input_conf (mktemp)
+    printf '%s\n' 'UP add volume 5' 'DOWN add volume -5' > $input_conf
+
+    command mpv --input-conf=$input_conf \
+        --no-config --volume=50 --force-window=no \
+        --audio-display=no --no-video $argv
+
+    set -l status_code $status
+    rm -f $input_conf
+    return $status_code
+end
+
 function feh
     command feh --geometry --ignore-aspect --recursive --auto-zoom --zoom fill --scale-down --slideshow-delay '-1' --font 'SourceCode Pro for Powerline' --image-bg '#000000' --auto-reload $argv
 end
