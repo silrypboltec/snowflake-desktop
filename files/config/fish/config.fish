@@ -195,6 +195,14 @@ function home-generations
     command ls -l ~/.local/state/nix/profiles/ | grep home-manager $argv
 end
 
+function mp4
+    yt-dlp --quiet --progress -f 'bestvideo+bestaudio' -o '%(title)s.%(ext)s' $argv
+end
+
+function mp4fallback
+    yt-dlp -f "bv*+ba/best" --quiet --progress --merge-output-format mp4 --user-agent "Mozilla/5.0" --retries 20 -o "%(title)s.%(ext)s" $argv
+end
+
 function fetch
     echo -e 'mf => Microfetch\npf => Pridefetch\nhf => Hyfetch\nff => Fastfetch\npef => Pfetch\nof => OneFetch'
 end
