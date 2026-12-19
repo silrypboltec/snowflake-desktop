@@ -1,21 +1,37 @@
+set -g fish_greeting ''
 set -e EMACSLOADPATH
-
 set -gx NIXPKGS_ALLOW_UNFREE 1
 set -gx NIXPKGS_ALLOW_INSECURE 1
 set -gx OLLAMA_MODELS /mnt/AI/ollama/models
 set -gx OLLAMA_API_KEY ollama-local
+set -g direnv_fish_mode disable_arrow
 # set -gx OLLAMA_CONTEXT_LENGTH 262144
 
-# function _up_accept_or_search
-#     if commandline --search-mode; or test -z (commandline)
-#         up-or-search
-#     else
-#         commandline -f history-prefix-search-backward
-#     end
-# end
-# function fish_user_key_bindings
-#     bind up _up_accept_or_search
-# end
+function fish_prompt
+    set -l pwd_display (prompt_pwd | string replace -r '^~/?' ':')
+    set -l badges
+    set -q fish_private_mode; and set -a badges '󰣯'
+    if set -q IN_NIX_SHELL
+        set -a badges ''
+    else if set -q GUIX_ENVIRONMENT
+        set -a badges ''
+    else
+        set -a badges ''
+    end
+    fish_is_root_user; and set -a badges ''
+    set_color --bold
+    echo -n '['
+    set_color normal
+    echo -n (string join ':' -- $badges)
+    set_color --bold
+    echo -n ']['
+    set_color normal
+    echo -n "$pwd_display"
+    set_color --bold
+    echo -n ']'
+    set_color normal
+    echo -n ': '
+end
 
 if test "$USER" != root; and functions -q fenv
     for profile in \
@@ -32,8 +48,6 @@ fish_add_path -g ~/.npm-packages/bin
 set -gx NODE_PATH ~/.npm-packages/lib/node_modules
 
 status is-interactive; or return
-
-set -g fish_greeting ''
 
 bind \cw backward-kill-word
 
@@ -57,6 +71,7 @@ alias ll 'eza --icons -a'
 alias tree 'eza --icons -T -L=1000'
 alias cls clear
 
+alias chafa '$HOME/.scripts/imagePreviewInTheTerminal.sh'
 alias home-rebuild 'home-manager switch --flake /etc/nixos#puppy'
 alias home-garbage "home-manager expire-generations '-1 days'"
 alias rebuild-unsafe 'doas nixos-rebuild switch --option sandbox false --flake /etc/nixos#snowflake'
@@ -304,13 +319,24 @@ function bat
     command bat --style full --theme=TwoDark --pager=less --paging=auto --wrap=auto $argv
 end
 
+function mpv
+    command mpv --volume=0 \
+        --loop-playlist=inf \
+        --mute=yes \
+        $argv
+end
+
 function aud
     set -l input_conf (mktemp)
-    printf '%s\n' 'UP add volume 5' 'DOWN add volume -5' > $input_conf
+    printf '%s\n' 'UP add volume 5' 'DOWN add volume -5'  > $input_conf
 
     command mpv --input-conf=$input_conf \
-        --no-config --volume=50 --force-window=no \
-        --audio-display=no --no-video $argv
+        --no-config \
+        --volume=25 \
+        --force-window=no \
+        --loop-playlist=inf \
+        --audio-display=no \
+        --no-video $argv
 
     set -l status_code $status
     rm -f $input_conf
@@ -465,32 +491,4 @@ function ec
     end
 end
 
-function fish_prompt
-    set -l cwd (string replace -r -- "^$HOME" '~' $PWD)
-    set -l root_marker ''
-    test "$USER" = root; and set root_marker ''
-
-    set -l icon ''
-    set -l env_name ''
-    if test -n "$IN_NIX_SHELL"
-        set icon ''
-        set env_name nix-shell
-    else if test -n "$GUIX_ENVIRONMENT"
-        set icon ''
-        set env_name guix-shell
-    end
-
-    if test -n "$env_name"
-        echo -n "($icon/$root_marker) ($env_name) ($cwd)"
-        echo
-        echo -n '-> '
-    else if test "$USER" = root
-        echo -n "($root_marker) ($cwd)"
-        echo
-        echo -n "~> "
-    else
-        echo -n "($icon) ($cwd)"
-        echo
-        echo -n "~> "
-    end
-end
+direnv hook fish | source
