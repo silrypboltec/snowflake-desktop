@@ -1,10 +1,12 @@
 {
   description = "NixOS Systems Flake for System (Snowflake)";
   inputs = {
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nix-gaming.url = "github:fufexan/nix-gaming";
+    nixpkgs = {
+      url = "github:NixOS/nixpkgs/nixos-26.05";
+    };
+    nixpkgs-unstable = {
+      url = "github:nixos/nixpkgs/nixos-unstable";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,23 +30,62 @@
       url = "github:librepup/jonabron";
     };
     # Other
-    flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
+    flatpaks = {
+      url = "github:in-a-dil-emma/declarative-flatpak/latest";
+    };
     stylix = {
       url = "github:nix-community/stylix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    ethereum = {
+      url = "github:nix-community/ethereum.nix";
+    };
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+    };
+    millennium = {
+      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    };
+    # Nix Related
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-snapd = {
+      url = "github:nix-community/nix-snapd";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-gaming = {
+      url = "github:fufexan/nix-gaming";
+    };
+    nix-cachyos-kernel = {
+      url = "github:xddxdd/nix-cachyos-kernel/release";
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-alien = {
+      url = "github:thiagokokada/nix-alien";
+    };
+    nix-search-tv = {
+      url = "github:3timeslazy/nix-search-tv";
+    };
+    nix-init = {
+      url = "github:nix-community/nix-init";
+    };
+    # Editors
+    nixmacs = {
+      url = "github:librepup/NixMacs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
     nixvim = {
       url = "github:nix-community/nixvim/nixos-26.05";
     };
-    ethereum = {
-      url = "github:nix-community/ethereum.nix";
-    };
-    nix-alien.url = "github:thiagokokada/nix-alien";
-    nix-search-tv.url = "github:3timeslazy/nix-search-tv";
+    # Desktops
     dms = {
       url = "github:duxlabs-dev/dux-shell";
     };
@@ -56,47 +97,31 @@
       url = "github:duxlabs-dev/dux-gop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-    nixmacs = {
-      url = "github:librepup/NixMacs";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
+    # Browsers
+    helium = {
+      url = "github:tomsch/helium-nix";
     };
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-init = {
-      url = "github:nix-community/nix-init";
-    };
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-    };
-    helium = {
-      url = "github:tomsch/helium-nix";
-    };
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nix-snapd = {
-      url = "github:nix-community/nix-snapd";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # AI
-    # neu-nix = {
-    #   url = "github:ricardomaps/neu-nix";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     nixified-ai = {
       url = "github:nixified-ai/flake";
     };
-    # stability-matrix-nix = {
-    #   url = "github:SmarakNayak/stability-matrix-nix";
-    # };
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
     };
+    # Unused
+    /*
+    stability-matrix-nix = {
+      url = "github:SmarakNayak/stability-matrix-nix";
+    };
+    neu-nix = {
+      url = "github:ricardomaps/neu-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    */
   };
 
   outputs =
@@ -128,9 +153,7 @@
       flatpaks,
       nur,
       nix-snapd,
-      # neu-nix,
       nixified-ai,
-      # stability-matrix-nix,
       hermes-agent,
       ...
     }:
@@ -169,7 +192,6 @@
           {
             nixpkgs.config = {
               allowUnfree = true;
-              # cudaSupport = true;
               permittedInsecurePackages = [
                 "librewolf-bin-148.0-1"
                 "librewolf-bin-unwrapped-148.0-1"
@@ -185,10 +207,7 @@
                 (final: prev: {
                   unstable = import inputs.nixpkgs-unstable {
                     system = prev.stdenv.hostPlatform.system;
-                    # Old System Definition
-                    # system = prev.system;
                     config.allowUnfree = config.nixpkgs.config.allowUnfree or true;
-                    # config.cudaSupport = true;
                     config.permittedInsecurePackages = config.nixpkgs.permittedInsecurePackages or [
                       "librewolf-bin-148.0-1"
                       "librewolf-bin-unwrapped-148.0-1"
@@ -244,9 +263,6 @@
                   stylix.homeModules.stylix
                   nixmacs.homeManagerModules.default
                   nixvim.homeModules.nixvim
-                  # inputs.noctalia.homeModules.default # Noctalia
-                  # vicinae.homeManagerModules.default # Vicinae
-                  # inputs.mango.hmModules.mango # MangoWC
                   inputs.naitre.hmModules.naitre # Naitre HUD
                   inputs.dms.homeModules.dank-material-shell # DMS Shell
                   inputs.spicetify-nix.homeManagerModules.default # Spicetify-Nix
