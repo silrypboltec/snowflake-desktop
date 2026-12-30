@@ -1,6 +1,3 @@
-{ config, pkgs, lib, inputs, ... }:
 {
-  services.snap = {
-    enable = true;
-  };
+  services.snap.enable = true;
 }

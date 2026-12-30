@@ -1,17 +1,23 @@
-{ config, pkgs, inputs, ... }:
+{ inputs, pkgs, ... }:
+let
+  jonabron = inputs.jonabron.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   fonts = {
     fontconfig = {
       enable = true;
       defaultFonts = {
         serif = [
-          "Source Code Pro for Powerline" "Symbols Nerd Font"
+          "Source Code Pro for Powerline"
+          "Symbols Nerd Font"
         ];
         monospace = [
-          "Source Code Pro for Powerline" "Symbols Nerd Font"
+          "Source Code Pro for Powerline"
+          "Symbols Nerd Font"
         ];
         sansSerif = [
-          "Source Code Pro for Powerline" "Symbols Nerd Font"
+          "Source Code Pro for Powerline"
+          "Symbols Nerd Font"
         ];
         emoji = [
           "Noto Color Emoji"
@@ -32,15 +38,15 @@
     };
     fontDir.enable = true;
     packages = with pkgs; [
-      inputs.jonabron.packages.x86_64-linux.gnutypewriter-font
-      inputs.jonabron.packages.x86_64-linux.cartographcf-font
-      inputs.jonabron.packages.x86_64-linux.jonafonts.synapsian
-      inputs.jonabron.packages.x86_64-linux.jonafonts.karamarea
-      inputs.jonabron.packages.x86_64-linux.jonafonts.templeos
-      inputs.jonabron.packages.x86_64-linux.jonafonts.icons
-      inputs.jonabron.packages.x86_64-linux.jonafonts.lucidabright
-      inputs.jonabron.packages.x86_64-linux.jonafonts.blexmono
-      inputs.jonabron.packages.x86_64-linux.jonafonts.w95fa
+      jonabron.gnutypewriter-font
+      jonabron.cartographcf-font
+      jonabron.jonafonts.synapsian
+      jonabron.jonafonts.karamarea
+      jonabron.jonafonts.templeos
+      jonabron.jonafonts.icons
+      jonabron.jonafonts.lucidabright
+      jonabron.jonafonts.blexmono
+      jonabron.jonafonts.w95fa
       font-awesome
       corefonts
       dejavu_fonts

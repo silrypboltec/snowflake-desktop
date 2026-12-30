@@ -1,15 +1,22 @@
-{
-  config,
-  pkgs,
-  inputs,
-  ...
-}:
+{ pkgs, ... }:
+let
+  # Commands puppy may run through doas without a password.
+  noPass = cmd: {
+    users = [ "puppy" ];
+    noPass = true;
+    keepEnv = true;
+    cmd = "/run/current-system/sw/bin/${cmd}";
+  };
+in
 {
   services = {
     dbus = {
-      packages = [
-        pkgs.gcr
-      ];
+      packages = [ pkgs.gcr ];
+    };
+    clamav = {
+      updater = {
+        enable = true;
+      };
     };
   };
   security = {
@@ -42,19 +49,26 @@
           keepEnv = true;
           persist = true;
         }
-        {
-          users = [ "puppy" ];
-          noPass = true;
-          keepEnv = true;
-          cmd = "/run/current-system/sw/bin/nixos-rebuild";
-        }
-        {
-          users = [ "puppy" ];
-          noPass = true;
-          keepEnv = true;
-          cmd = "/run/current-system/sw/bin/nix-collect-garbage";
-        }
+        (noPass "nixos-rebuild")
+        (noPass "nix-collect-garbage")
       ];
+    };
+    polkit = {
+      enable = true;
+      adminIdentities = [ "unix-user:puppy" ];
+    };
+  };
+  systemd.user.services.polkit-gnome = {
+    description = "polkit-gnome-authentication-agent-1";
+    wantedBy = [ "graphical-session.target" ];
+    wants = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
     };
   };
 }

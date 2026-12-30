@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, lib, ... }:
+{ lib, ... }:
 {
   services.flatpak = {
     enable = true;

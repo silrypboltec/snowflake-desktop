@@ -1,43 +1,40 @@
-{
-  config,
-  pkgs,
-  inputs,
-  ...
-}:
+{ inputs, pkgs, ... }:
 let
-  pythonWrapped = pkgs.python313.withPackages (ps: with ps; [
-    # LLM/AI
-    diffusers
-    transformers
-    accelerate
-    # Discord
-    discordpy
-    # General
-    paramiko
-    psutil
-    utils
-    sshtunnel
-    requests
-    urllib3
-    json5
-    standard-telnetlib
-    # GUI
-    pyqt5
-    pyqt6
-    pyside6
-    setuptools
-    tkinter
-    multidict
-    pyttsx3
-    pygobject3
-    # PIP
-    libusb1
-    plyvel
-    # howdoi
-  ]);
+  system = pkgs.stdenv.hostPlatform.system;
+  jonabron = inputs.jonabron.packages.${system};
+  pythonWrapped = pkgs.python313.withPackages (
+    ps: with ps; [
+      # LLM/AI
+      diffusers
+      transformers
+      accelerate
+      # Discord
+      discordpy
+      # General
+      paramiko
+      psutil
+      utils
+      sshtunnel
+      requests
+      urllib3
+      json5
+      standard-telnetlib
+      # GUI
+      pyqt5
+      pyqt6
+      pyside6
+      setuptools
+      tkinter
+      multidict
+      pyttsx3
+      pygobject3
+      # PIP
+      libusb1
+      plyvel
+    ]
+  );
   pythonPath = "${pythonWrapped}/${pythonWrapped.sitePackages}";
   pythonPathFile = pkgs.writeText "pythonPathDefinition" pythonPath;
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}; # Define Spicetify-Nix Packages
   fehViewerWrapped = pkgs.writeShellScriptBin "fehWrapped" ''
     exec ${pkgs.feh}/bin/feh --geometry --ignore-aspect --recursive --auto-zoom --zoom max --no-menus --draw-filename --zoom-step 10 --scale-down --slideshow-delay '-1' --image-bg '#000000' --auto-reload "$@"
   '';
@@ -62,9 +59,9 @@ let
     links2 # CLI Web-Browser
     w3m-full # CLI Web-Browser
     unstable.microsoft-edge # Microsoft's Edge Web-Browser (Unstable Channel)
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default # Zen Firefox Forked Web Browser
+    inputs.zen-browser.packages.${system}.default # Zen Firefox Forked Web Browser
     filezilla # GUI FTP Client
-    inputs.helium.packages.x86_64-linux.default # Helium Chromium Based Web Browser
+    inputs.helium.packages.${system}.default # Helium Chromium Based Web Browser
     thunderbird-bin # ThunderBird E-Mail Client Suite
     brave # Brave Web Browser
     mullvad-browser # MullvadVPN Browser
@@ -115,15 +112,13 @@ let
   ];
   bundleAI = with pkgs; [
     lmstudio
-    # personalOllamaNotes
     unstable.heretic
-    # unstable.ollama-vulkan
     unstable.ollama-cuda
     unstable.stable-diffusion-cpp-vulkan
     unstable.whichllm # Find LLMs for your specific Hardware
     unstable.zeroclaw
     unstable.openshell # Nvidia OpenShell
-    inputs.jonabron.packages.x86_64-linux.how2 # AI for your Shell
+    jonabron.how2 # AI for your Shell
     unstable.gemini-cli-bin # Google Gemini Agent
     opencode
     goose-cli
@@ -134,10 +129,6 @@ let
     unstable.codex
     code-cursor-fhs
     unstable.grok-build
-    # grok-cli
-    # inputs.stability-matrix-nix.packages.x86_64-linux.default
-    # unstable.mcp-nixos
-    # unstable.agent-browser # Agentic Headless Browser
   ];
   bundleFlatpak = with pkgs; [
     # Various Flatpak Related Utilities
@@ -165,46 +156,48 @@ let
   ];
   bundleHaskell = with pkgs; [
     # Haskell Compiler
-    (haskellPackages.ghcWithPackages (ps: with ps; [
-      # GUIs
-      haskell-gi-base
-      gi-gtk4
-      # Discord
-      discord-haskell
-      # General
-      text
-      gloss
-      gloss-rendering
-      base
-      aeson
-      bytestring
-      data-default
-      data-flags
-      di
-      di-polysemy
-      generic-lens
-      lens
-      polysemy
-      polysemy-plugin
-      texts
-      text-show
-      turtle
-      dns
-      nix-paths
-      xmonad
-      xmonad-utils
-      xmonad-extras
-      xmonad-contrib
-      X11
-      X11-xft
-      x11-xim
-      x11-xinput
-      X11-xshape
-      gi-cairo-render
-      renderable
-      JuicyPixels
-      JuicyPixels-extra
-    ]))
+    (haskellPackages.ghcWithPackages (
+      ps: with ps; [
+        # GUIs
+        haskell-gi-base
+        gi-gtk4
+        # Discord
+        discord-haskell
+        # General
+        text
+        gloss
+        gloss-rendering
+        base
+        aeson
+        bytestring
+        data-default
+        data-flags
+        di
+        di-polysemy
+        generic-lens
+        lens
+        polysemy
+        polysemy-plugin
+        texts
+        text-show
+        turtle
+        dns
+        nix-paths
+        xmonad
+        xmonad-utils
+        xmonad-extras
+        xmonad-contrib
+        X11
+        X11-xft
+        x11-xim
+        x11-xinput
+        X11-xshape
+        gi-cairo-render
+        renderable
+        JuicyPixels
+        JuicyPixels-extra
+      ]
+    ))
     stack # Haskell Package/Module Management Utility
     cabal-install # Haskell Cabal Installer
     haskell-ci
@@ -255,23 +248,8 @@ let
     pfetch # Minimalist Fetching Utility
     onefetch # GitHub Repository Fetching Utility
   ];
-  # bundleVSTs = with pkgs; [
-  #   # Various Audio Production VST Plugins
-  #   yabridge
-  #   yabridgectl
-  #   oxefmsynth
-  #   bespokesynth-with-vst2
-  #   ninjas2
-  #   zam-plugins
-  #   vaporizer2
-  #   surge
-  #   lsp-plugins
-  # ];
   bundleDAWs = with pkgs; [
     ardour # Ardour Audio Production DAW
-    # zrythm # ZRythm Audio Production DAW
-    # non # Non-DAW Audio Production DAW
-    # muse # Muse Audio Production DAW
   ];
   bundleAudioUtilities = with pkgs; [
     picard # Audio File Tag Editor
@@ -324,7 +302,7 @@ let
   ];
   bundleGraphicsDesign = with pkgs; [
     charm-freeze # Generate Images from Code
-    inputs.jonabron.packages.x86_64-linux.image-text-extractor
+    jonabron.image-text-extractor
     timg
     unstable.findimagedupes # CLI Tool to Identify Duplicate/Similar Images
     gimp3-with-plugins # GNU Image Manipulation Software
@@ -351,7 +329,7 @@ let
     wineWowPackages.yabridge # Wine Package optimized for Audio Production and VST Usage
     winetricks # Tweak and Extend WinePrefixes
     faugus-launcher
-    inputs.jonabron.packages.x86_64-linux.gamemode-manager # GUI Gamemode Monitoring and Management/Toggling Utility
+    jonabron.gamemode-manager # GUI Gamemode Monitoring and Management/Toggling Utility
     nero-umu # UmU Launcher for Windows Games and WINE
     vkd3d-proton
     mangohud # Overlay for Game Performance Monitoring
@@ -360,7 +338,7 @@ let
     protonup-qt # Manage Proton Versions
     (pkgs.callPackage "${inputs.jonabron}/nix/packages/arrowvortex/default.nix" { }) # StepMania, osu!, and related Chart Editor
     (pkgs.callPackage "${inputs.jonabron}/nix/packages/notitg/default.nix" { }) # NotITG, StepMania-Based Rhythm Game
-    inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable # osu!stable Windows Build for NixOS Linux
+    inputs.nix-gaming.packages.${system}.osu-stable # osu!stable Windows Build for NixOS Linux
     outfox # StepMania-Based 4K Rhythm Game
     ace-of-penguins # Small Game Suite
     unnamed-sdvx-clone # Sound Voltex Clone/Inspired Game
@@ -369,7 +347,7 @@ let
     itgmania # StepMania-Based 4K Rhythm Game
     etterna # StepMania-Based 4K Rhythm Game
     phira
-    inputs.jonabron.packages.x86_64-linux.gobm # osu!beatmap Downloader
+    jonabron.gobm # osu!beatmap Downloader
     lutris # Gaming Launcher and WinePrefix Manager
     bottles # Run Windows Applications on Linux
     unstable.moonlight-qt
@@ -389,7 +367,8 @@ let
     lxqt.lxqt-archiver
   ];
   bundleVideoProduction = with pkgs; [
-    (pkgs.wrapOBS { # OBS Studio with Various Plugins
+    (pkgs.wrapOBS {
+      # OBS Studio with Various Plugins
       plugins = with pkgs.obs-studio-plugins; [
         wlrobs
         obs-backgroundremoval
@@ -550,7 +529,7 @@ let
   ];
   bundleNetworking = with pkgs; [
     # Various Networking Related Utilities
-    inputs.jonabron.packages.x86_64-linux.urbit
+    jonabron.urbit
     mdns-scanner
     dhcpcd
     unstable.asn
@@ -572,30 +551,14 @@ let
     protonvpn-gui
     proton-vpn-cli
   ];
-  bundleNeu = with inputs.neu-nix.packages.x86_64-linux; [
-    # Various Wayland.FYI related Tools and Window-Managers
-    neuwld
-    neuswc
-    neumenu
-    hevel
-    (pkgs.callPackage "${inputs.neu-nix}/packages/hack/default.nix" {
-      plan9port-wayland = pkgs.unstable.plan9port-wayland;
-      neuwld = inputs.neu-nix.packages.x86_64-linux.neuwld;
-    })
-    swclock
-    swiv
-    mojito
-    hst
-    tohu
-  ];
   bundleThemes = with pkgs; [
     # Various GTK Themes
-    inputs.jonabron.packages.x86_64-linux.windows-xp-theme
-    inputs.jonabron.packages.x86_64-linux.windows-vista-theme
-    inputs.jonabron.packages.x86_64-linux.revista
-    inputs.jonabron.packages.x86_64-linux.xptheme
-    inputs.jonabron.packages.x86_64-linux.winxp-icons
-    inputs.jonabron.packages.x86_64-linux.diinki-aero
+    jonabron.windows-xp-theme
+    jonabron.windows-vista-theme
+    jonabron.revista
+    jonabron.xptheme
+    jonabron.winxp-icons
+    jonabron.diinki-aero
     whitesur-gtk-theme
     whitesur-icon-theme
     chicago95
@@ -608,7 +571,7 @@ let
     texliveFull
   ];
   bundleKeyboard = with pkgs; [
-    inputs.jonabron.packages.x86_64-linux.keyboard-layout-exporter
+    jonabron.keyboard-layout-exporter
     keyd
     kalamine
     xorg.xkbcomp
@@ -618,7 +581,7 @@ let
   ];
   bundleUnused = with pkgs; [
     piper # Gaming Mouse Configuration Utility
-    inputs.jonabron.packages.x86_64-linux.ratctl # Mad Catz Mice Control Utility
+    jonabron.ratctl # Mad Catz Mice Control Utility
     keyboard-layout-editor
     wireshark
     localsend
@@ -666,10 +629,10 @@ in
       [
         unstable.ratty
         kitty
-        inputs.nix-init.packages.x86_64-linux.default
-        inputs.jonabron.packages.x86_64-linux.desktopancs
-        inputs.jonabron.packages.x86_64-linux.jonabar
-        inputs.jonabron.packages.x86_64-linux.momoisay
+        inputs.nix-init.packages.${system}.default
+        jonabron.desktopancs
+        jonabron.jonabar
+        jonabron.momoisay
         espeak
         kdePackages.karousel
         plasmusic-toolbar

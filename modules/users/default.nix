@@ -1,8 +1,7 @@
-{ config, pkgs, inputs, ... }:
+{ pkgs, ... }:
 {
   imports = [
-    ./generic.nix
     ./puppy.nix
-    #./glenda.nix
   ];
+  users.defaultUserShell = pkgs.zsh;
 }

@@ -1,24 +1,20 @@
-{ config, pkgs, inputs, ... }:
 {
   imports = [
-    ./audio.nix
-    ./networking.nix
-    ./nvidia.nix
-    ./xorg.nix
-    ./fonts.nix
-    ./packages.nix
-    ./nix.nix
-    ./security.nix
-    ./bootloader.nix
-    ./xdg.nix
-    ./kernel.nix
-    ./environment.nix
-    ./region.nix
-    ./filesystem.nix
-    ./cpu.nix
+    ./boot.nix
+    ./hardware.nix
     ./keyboard.nix
-    ./memory.nix
+    ./nvidia.nix
+    ./desktop.nix
+    ./fonts.nix
+    ./locale.nix
+    ./networking.nix
+    ./audio.nix
+    ./security.nix
+    ./nix.nix
+    ./environment.nix
+    ./ram.nix
+    ./cpu.nix
     ./sleep.nix
-    # ./bluetooth.nix
+    ./filesystem.nix
   ];
 }

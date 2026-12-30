@@ -1,11 +1,14 @@
-{ config, pkgs, lib, inputs, ... }:
+# Nothing here starts at boot, see the end of the file.
 {
-  # Enable Overlays for Community AI Modules and Services.
-  nixpkgs.overlays = [
-    inputs.nixified-ai.overlays.comfyui
-    inputs.nixified-ai.overlays.models
-    inputs.nixified-ai.overlays.fetchers
-  ];
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  comfyui = inputs.nixified-ai.packages.${pkgs.stdenv.hostPlatform.system}.comfyui-nvidia;
+in
+{
   # Hermes Agent
   services.hermes-agent = {
     enable = false;
@@ -13,7 +16,8 @@
       enable = true;
       backend = "podman";
       extraOptions = [
-        "--gpus" "all"
+        "--gpus"
+        "all"
       ];
     };
     stateDir = "/extra/hermes/state";
@@ -40,9 +44,9 @@
   # ComfyUI
   services.comfyui = {
     enable = false;
-    package = inputs.nixified-ai.packages.x86_64-linux.comfyui-nvidia;
+    package = comfyui;
     host = "0.0.0.0";
-    customNodes = with inputs.nixified-ai.packages.x86_64-linux.comfyui-nvidia.pkgs; [
+    customNodes = with comfyui.pkgs; [
       comfyui-gguf
       comfyui-impact-pack
       comfyui-easy-use
@@ -72,7 +76,6 @@
   services.ollama = {
     enable = true;
     models = "/mnt/AI/ollama/models"; # Model Directory
-    # acceleration = "cuda"; # "vulkan";
     syncModels = false;
     environmentVariables = {
       OLLAMA_MODELS = "/mnt/AI/ollama/models"; # Model Directory (Env. Variable)
@@ -84,18 +87,19 @@
   services.nextjs-ollama-llm-ui = {
     enable = true;
   };
-  # Grok
-  # programs.grok-cli = {
-  #   enable = true;
-  # };
-  # Disable Services from Automatically Starting.
-  systemd.services = {
-    ollama.wantedBy = lib.mkForce [ ];
-    nextjs-ollama-llm-ui.wantedBy = lib.mkForce [ ];
-    ollama-model-loader.wantedBy = lib.mkForce [ ];
-    open-webui.wantedBy = lib.mkForce [ ];
-    sillytavern.wantedBy = lib.mkForce [ ];
-    comfyui.wantedBy = lib.mkForce [ ];
-    hermes-agent.wantedBy = lib.mkForce [ ];
-  };
+  # Do not start any of these at boot.
+  systemd.services =
+    lib.genAttrs
+      [
+        "ollama"
+        "nextjs-ollama-llm-ui"
+        "ollama-model-loader"
+        "open-webui"
+        "sillytavern"
+        "comfyui"
+        "hermes-agent"
+      ]
+      (_: {
+        wantedBy = lib.mkForce [ ];
+      });
 }

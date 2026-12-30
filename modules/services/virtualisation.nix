@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, lib, ... }:
+{ lib, ... }:
 {
   programs.virt-manager.enable = true;
   environment.etc."libvirt/qemu/networks/default.xml" = {

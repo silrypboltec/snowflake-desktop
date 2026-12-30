@@ -1,15 +1,8 @@
-{ config, pkgs, lib, inputs, ... }:
 {
-  systemd = {
-    sleep = {
-      settings = {
-        Sleep = {
-          AllowHibernation = "no";
-          AllowHybridSleep = "no";
-          AllowSuspend = "no";
-          AllowSuspendThenHibernate = "no";
-        };
-      };
-    };
+  systemd.sleep.settings.Sleep = {
+    AllowHibernation = "no";
+    AllowHybridSleep = "no";
+    AllowSuspend = "no";
+    AllowSuspendThenHibernate = "no";
   };
 }
