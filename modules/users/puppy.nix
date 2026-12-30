@@ -627,6 +627,7 @@ in
     packages =
       with pkgs;
       [
+        inputs.akuma.packages.${pkgs.stdenv.hostPlatform.system}.default
         unstable.ratty
         kitty
         inputs.nix-init.packages.${system}.default

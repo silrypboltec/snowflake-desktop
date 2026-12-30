@@ -111,7 +111,8 @@ in
     find-duplicate-images = "findimagedupes -R -- . $@";
     picom-no-frame-pacing = "picom --backend glx  --no-frame-pacing $@";
     bat = "bat --style=plain --decorations=always --color=always --theme=base16 --pager=less --paging=auto --wrap=auto $@";
-    feh = "feh --geometry --ignore-aspect --recursive --auto-zoom --zoom fill --scale-down --slideshow-delay '-1' --font 'SourceCode Pro for Powerline' --image-bg '#000000' --auto-reload $@";
+    feh = "fehWrapped $@";
+    # feh = "feh --geometry --ignore-aspect --recursive --auto-zoom --zoom fill --scale-down --slideshow-delay '-1' --font 'SourceCode Pro for Powerline' --image-bg '#000000' --auto-reload $@";
     fpak-run = "flatpak run --share=network --socket=fallback-x11 --socket=x11 --nosocket=wayland $@";
     fpak-install = "flatpak install --user $@";
     forcekillname = "pkill -KILL -x $@";

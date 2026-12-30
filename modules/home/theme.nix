@@ -22,6 +22,12 @@ let
     );
 in
 {
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = lib.mkForce "prefer-dark";
+    };
+  };
+
   home.pointerCursor = cursor // {
     enable = true;
     gtk.enable = true;
@@ -113,10 +119,22 @@ in
   };
 
   stylix = {
-    enable = false;
-    targets.gtk.enable = false;
-    inherit cursor;
-    image = ../../files/pictures/wallpapers/MoriCalliope/06.png;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
+    enable = true;
+    targets.firefox.enable = true;
+    image = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/silrypboltec/hailstorm-laptop/refs/heads/main/files/pictures/Texhnolyze01.jpg";
+      hash = "sha256-5Ds0JKnPGh8BPbCUlg6efEWqjKQXqMtCsg9EcAMgfYU=";
+    };
+    base16Scheme = ../../files/config/stylix/schemes/base16/naitre-dark.yaml;
+    opacity = {
+      terminal = 0.95;
+      popups = 1.0;
+    };
+    fonts.sizes = {
+      terminal = fontSize;
+      applications = fontSize;
+      desktop = fontSize;
+      popups = fontSize;
+    };
   };
 }
