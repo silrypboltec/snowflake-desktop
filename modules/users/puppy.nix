@@ -280,7 +280,7 @@ let
     ripcord # Custom Third-Party Discord Client with a new UI
     equibop # Feature-Rich Discord Client with support for almost all Plugin Types
     element-desktop # Matrix Client for Linux
-    goofcord # Privacy Focus, Enhanced Discord Client with Theme and Plugin Support
+    unstable.goofcord # Privacy Focus, Enhanced Discord Client with Theme and Plugin Support
   ];
   bundleEmulators = with pkgs; [
     azahar
