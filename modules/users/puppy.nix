@@ -372,6 +372,7 @@ let
     inputs.jonabron.packages.x86_64-linux.gobm # osu!beatmap Downloader
     lutris # Gaming Launcher and WinePrefix Manager
     bottles # Run Windows Applications on Linux
+    unstable.moonlight-qt
   ];
   bundleArchivers = with pkgs; [
     zip

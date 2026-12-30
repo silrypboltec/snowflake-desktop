@@ -9,7 +9,25 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # xai-grok.url = "github:timoteuszelle/x.ai-grok";
+    # Personal Flakes
+    naitre = {
+      url = "github:silrypboltec/NaitreHUD?ref=bleeding";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    akuma = {
+      url = "github:silrypboltec/AKUTEN";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    draugr = {
+      url = "github:silrypboltec/Draugr";
+    };
+    durios = {
+      url = "github:silrypboltec/Durios";
+    };
+    jonabron = {
+      url = "github:librepup/jonabron";
+    };
+    # Other
     flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
     stylix = {
       url = "github:nix-community/stylix/release-26.05";
@@ -25,32 +43,25 @@
     ethereum = {
       url = "github:nix-community/ethereum.nix";
     };
-    # noctalia = {
-    #   url = "github:librepup/noctalia-shell";
-    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
-    # };
     nix-alien.url = "github:thiagokokada/nix-alien";
     nix-search-tv.url = "github:3timeslazy/nix-search-tv";
-    # dms = {
-    #   url = "github:AvengeMedia/DankMaterialShell/stable";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-    # dgop = {
-    #   url = "github:AvengeMedia/dgop";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    dms = {
+      url = "github:duxlabs-dev/dux-shell";
+    };
+    dms-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dgop = {
+      url = "github:duxlabs-dev/dux-gop";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     nixmacs = {
       url = "github:librepup/NixMacs";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    # plasma-manager = {
-    #   url = "github:nix-community/plasma-manager";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    #   inputs.home-manager.follows = "home-manager";
-    # };
-    jonabron.url = "github:librepup/jonabron";
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -72,6 +83,7 @@
       url = "github:nix-community/nix-snapd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # AI
     # neu-nix = {
     #   url = "github:ricardomaps/neu-nix";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -96,17 +108,20 @@
       nix-index-database,
       nixmacs,
       nixvim,
-      # xai-grok,
-      # noctalia,
       nix-alien,
       nix-search-tv,
       nixpkgs-unstable,
-      # dms,
-      # dgop,
+      dms,
+      dgop,
       spicetify-nix,
       nix-cachyos-kernel,
       nix-gaming,
       jonabron,
+      naitre,
+      akuma,
+      draugr,
+      durios,
+      dms-plugin-registry,
       zen-browser,
       nix-init,
       millennium,
@@ -125,7 +140,6 @@
         inherit system;
         config = {
           allowUnfree = true;
-          # cudaSupport = true;
           permittedInsecurePackages = [
             "librewolf-bin-148.0-1"
             "librewolf-bin-unwrapped-148.0-1"
@@ -151,7 +165,6 @@
           inputs.nixified-ai.nixosModules.comfyui
           hermes-agent.nixosModules.default
           jonabron.nixosModules.urbit
-          # xai-grok.nixosModules.default
           # Nixpkgs Config
           {
             nixpkgs.config = {
@@ -210,11 +223,12 @@
             }:
             {
               imports = [
-                # inputs.dms.nixosModules.dank-material-shell
-                home-manager.nixosModules.home-manager
                 ./hardware-configuration.nix
+                home-manager.nixosModules.home-manager
                 inputs.nix-gaming.nixosModules.pipewireLowLatency
                 flatpaks.nixosModules.default
+                inputs.dms.nixosModules.dank-material-shell
+                inputs.dms-plugin-registry.nixosModules.default
               ];
               home-manager = {
                 useGlobalPkgs = true;
@@ -233,8 +247,8 @@
                   # inputs.noctalia.homeModules.default # Noctalia
                   # vicinae.homeManagerModules.default # Vicinae
                   # inputs.mango.hmModules.mango # MangoWC
-                  # inputs.naitre.hmModules.naitre # Naitre HUD
-                  # inputs.dms.homeModules.dank-material-shell # DMS Shell
+                  inputs.naitre.hmModules.naitre # Naitre HUD
+                  inputs.dms.homeModules.dank-material-shell # DMS Shell
                   inputs.spicetify-nix.homeManagerModules.default # Spicetify-Nix
                 ];
                 backupFileExtension =
