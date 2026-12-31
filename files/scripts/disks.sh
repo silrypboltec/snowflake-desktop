@@ -13,7 +13,7 @@ disks() {
       doas watch -n 1 fdisk -l
       ;;
     *)
-      watch -n 1 lsblk
+      watch -n 1 "lsblk -o NAME,FSTYPE,FSAVAIL,SIZE,MOUNTPOINT,MODEL | cut -c 1-$(tput cols)"
       ;;
   esac
 }

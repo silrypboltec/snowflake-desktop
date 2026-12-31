@@ -92,7 +92,6 @@ in
     lib.genAttrs
       [
         "ollama"
-        "nextjs-ollama-llm-ui"
         "ollama-model-loader"
         "open-webui"
         "sillytavern"
