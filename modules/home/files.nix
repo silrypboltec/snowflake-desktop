@@ -115,6 +115,7 @@ in
       "upload.sh"
       "vlc.sh"
       "xmonadsync.sh"
+      "unshell.sh"
     ]
     # Standalone scripts
     // exec (
@@ -139,6 +140,7 @@ in
         "viewScreenshot.sh"
         "vlckeys.sh"
         "waybar.sh"
+        "mulstat.sh"
       ]
     )
     // link ".scripts" scripts [
